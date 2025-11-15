@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraCart E-Commerce Portal</title>
+
+    <style>
+        /* General Reset */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        /* 1. Navigation Styling */
+        .main-header {
+            background-color: #333;
+            color: white;
+            padding: 10px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky; /* Sticky navigation */
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #ff9900;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links li {
+            margin: 0 15px;
+        }
+
+        .nav-links a, .user-actions a {
+            color: white;
+            text-decoration: none;
+            padding: 5px 10px;
+            transition: background-color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-btn:hover {
+            background-color: #555;
+            border-radius: 4px;
+        }
+
+        .primary {
+            background-color: #ff9900;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .primary:hover {
+            background-color: #e68a00;
+        }
+
+        .cart-icon {
+            font-size: 1.2em;
+            margin-left: 15px;
+        }
+
+        /* Main Content and Form Layouts */
+        main {
+            padding: 20px;
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 2. Form Styling (Registration/Login/Contact) */
+        .form-container {
+            max-width: 400px; /* Smaller width for forms */
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-top: 10px;
+        }
+        
+        .submit-btn.register {
+            background-color: #ff9900;
+        }
+
+        .submit-btn:hover {
+            opacity: 0.9;
+        }
+
+        .error-message {
+            color: red;
+            font-size: 0.9em;
+            display: block;
+            margin-top: 5px;
+        }
+
+        /* PRODUCT ITEMS STYLING */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .product-card {
+            border: 1px solid #ddd;
+            padding: 15px;
+            text-align: center;
+            background: #fff;
+            border-radius: 8px;
+            transition: box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-card img {
+            width: 100%;
+            max-height: 200px;
+            object-fit: contain;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 10px;
+        }
+
+        .product-card h3 {
+            font-size: 1.1em;
+            margin: 10px 0;
+        }
+
+        .product-card .price {
+            color: #b12704;
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .product-card button {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        /* CONTACT US STYLING */
+        .contact-info {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+            padding: 20px 0;
+            border-top: 1px solid #eee;
+        }
+
+        .contact-detail {
+            text-align: center;
+            flex-basis: 30%;
+        }
+
+        .contact-detail h4 {
+            color: #ff9900;
+            margin-bottom: 10px;
+        }
+
+        /* 3. Dashboard/Display Styling (Orders, Wishlist, etc.) */
+        /* ... (Keep existing dashboard styles for list-header, item-card, etc.) ... */
+        .list-header {
+            background-color: #eee;
+            padding: 10px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            border-bottom: 2px solid #ccc;
+        }
+
+        .item-card {
+            display: flex;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-top: 10px;
+            background: #fff;
+            align-items: center;
+        }
+        
+        .item-details {
+            flex-grow: 1;
+        }
+
+        .item-action button {
+            padding: 8px 15px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .review-section h4 {
+            border-bottom: 1px dashed #ccc;
+            padding-bottom: 5px;
+        }
+
+        .customer-care a {
+            display: block;
+            margin: 5px 0;
+            color: #007bff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="logo">AuraCart</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Product Items</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+                <li><a href="#about">About Us</a></li>
+            </ul>
+        </nav>
+        <div class="user-actions">
+            <a href="#login-form" class="nav-btn">Login</a>
+            <a href="#register-form" class="nav-btn primary">Register</a>
+            <a href="#" class="cart-icon">🛒</a>
+        </div>
+    </header>
+
+    <main>
+        
+        <section id="home" class="section-container">
+            <h1>Welcome to AuraCart!</h1>
+            <p>Your one-stop shop for electronics and apparel. Explore our products and services using the navigation bar.</p>
+        </section>
+
+        <hr>
+        
+        <section id="products" class="section-container">
+            <h2>📦 Featured Product Items</h2>
+            <div class="product-grid">
+                
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/250x150?text=Laptop+Image" alt="Aura Laptop">
+                    <h3>AuraBook Pro Laptop</h3>
+                    <span class="price">$999.00</span>
+                    <button onclick="alert('Item added to cart!')">Add to Cart</button>
+                </div>
+                
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/250x150?text=Headphones+Image" alt="Aura Headphones">
+                    <h3>AuraBeat Noise Cancelling Headphones</h3>
+                    <span class="price">$149.50</span>
+                    <button onclick="alert('Item added to cart!')">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/250x150?text=Tshirt+Image" alt="Aura T-Shirt">
+                    <h3>Aura Essential Cotton T-Shirt</h3>
+                    <span class="price">$25.99</span>
+                    <button onclick="alert('Item added to cart!')">Add to Cart</button>
+                </div>
+                
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/250x150?text=Watch+Image" alt="Aura Smartwatch">
+                    <h3>AuraFit 3 Smartwatch</h3>
+                    <span class="price">$199.00</span>
+                    <button onclick="alert('Item added to cart!')">Add to Cart</button>
+                </div>
+
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="contact" class="section-container">
+            <h2>📞 Contact Us</h2>
+            <p>We're here to help! Please fill out the form below or contact us using the details provided.</p>
+
+            <div class="form-container" style="max-width: 600px;">
+                <form onsubmit="alert('Message sent successfully!'); return false;">
+                    <div class="form-group">
+                        <label for="contactName">Your Name</label>
+                        <input type="text" id="contactName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactEmail">Your Email</label>
+                        <input type="email" id="contactEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactSubject">Subject</label>
+                        <input type="text" id="contactSubject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactMessage">Message</label>
+                        <textarea id="contactMessage" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+            
+            <div class="contact-info">
+                <div class="contact-detail">
+                    <h4>Email</h4>
+                    <p>support@auracart.com</p>
+                </div>
+                <div class="contact-detail">
+                    <h4>Phone</h4>
+                    <p>+91 98765 43210</p>
+                </div>
+                <div class="contact-detail">
+                    <h4>Address</h4>
+                    <p>123 E-Commerce Blvd, Aura City</p>
+                </div>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="about" class="section-container">
+            <h2>ℹ About Us</h2>
+            <p>AuraCart was founded in 2025 with the mission to deliver high-quality products and an unparalleled shopping experience. We focus on customer satisfaction and cutting-edge technology.</p>
+        </section>
+
+        <hr>
+
+        <section id="register-form" class="form-container">
+            <h2>🛍 Register for AuraCart</h2>
+            <form id="registrationForm" onsubmit="return validateRegistration(event)">
+                
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                    <span class="error-message" id="fullNameError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        required 
+                        title="Please enter a valid email address."
+                    >
+                    <span class="error-message" id="emailError"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        required 
+                        pattern="(?=.\d)(?=.[a-z])(?=.*[A-Z]).{8,}" 
+                        title="Must contain at least one number, one uppercase and lowercase letter, and at least 8 or more characters."
+                    >
+                    <span class="error-message" id="passwordError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required>
+                    <span class="error-message" id="confirmPasswordError"></span>
+                </div>
+                
+                <button type="submit" class="submit-btn register">Register Account</button>
+            </form>
+        </section>
+
+        <hr>
+
+        <section id="login-form" class="form-container">
+            <h2>🔑 Login to AuraCart</h2>
+            <form id="loginForm" onsubmit="return validateLogin(event)">
+                
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" name="loginEmail" required>
+                    <span class="error-message" id="loginEmailError"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" name="loginPassword" required>
+                    <span class="error-message" id="loginPasswordError"></span>
+                </div>
+
+                <button type="submit" class="submit-btn">Login</button>
+            </form>
+        </section>
+
+        <hr>
+
+        <section class="section-container">
+            <h2>✨ Account Dashboard Features</h2>
+            
+            <section style="margin-top: 30px;">
+                <h3>🛒 Orders List</h3>
+                </section>
+
+            <section style="margin-top: 30px;">
+                <h3>❤ Wishlist</h3>
+                </section>
+
+            <section style="margin-top: 30px;">
+                <h3>⭐ Comments & Reviews (Product Example)</h3>
+                </section>
+
+            <section style="margin-top: 30px;">
+                <h3>📞 Customer Care & Reporting</h3>
+                </section>
+
+            </section>
+        
+    </main>
+
+    <footer>
+        <p style="text-align: center; padding: 20px; background-color: #333; color: white;">&copy; 2025 AuraCart E-Commerce. All rights reserved.</p>
+    </footer>
+
+
+    <script>
+        // 2. REGISTRATION FORM VALIDATION
+        function validateRegistration(event) {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const confirmPasswordError = document.getElementById('confirmPasswordError');
+            let isValid = true;
+
+            // Clear previous errors
+            confirmPasswordError.textContent = '';
+
+            // Check if passwords match
+            if (password !== confirmPassword) {
+                confirmPasswordError.textContent = 'Passwords do not match.';
+                isValid = false;
+            }
+
+            if (!isValid) {
+                event.preventDefault(); 
+            } else {
+                alert('Registration successful! (Client-side validation passed. Form submission prevented for demo.)');
+                event.preventDefault(); 
+            }
+
+            return isValid;
+        }
+
+        // 2. LOGIN FORM VALIDATION
+        function validateLogin(event) {
+            const loginEmail = document.getElementById('loginEmail').value;
+            const loginPassword = document.getElementById('loginPassword').value;
+            let isValid = true;
+            
+            // Basic required check is handled by HTML5, but custom email error message added
+            if (loginEmail.trim() === '') {
+                document.getElementById('loginEmailError').textContent = 'Email is required.';
+                isValid = false;
+            } else {
+                document.getElementById('loginEmailError').textContent = '';
+            }
+
+            if (!isValid) {
+                event.preventDefault(); 
+            } else {
+                alert('Login successful! (Client-side validation passed. Form submission prevented for demo.)');
+                event.preventDefault(); 
+            }
+            
+            return isValid;
+        }
+    </script>
+</body>
+</html>
